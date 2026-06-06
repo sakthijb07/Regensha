@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regensha Boutique — Curated Elegance, Inspired by Family</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum: #4A2C40;
+    --berry: #5C3B52;
+    --gold: #D4AF37;
+    --gold-light: #E8CC6A;
+    --ivory: #FAF7F2;
+    --ivory-dark: #F0EBE3;
+    --ivory-deeper: #E8E0D5;
+    --text-dark: #2A1A24;
+    --text-mid: #6B5060;
+    --text-light: #9E8090;
+    --white: #FFFFFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--ivory);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+    background: rgba(250, 247, 242, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 30px rgba(74, 44, 64, 0.12); }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.65rem;
+    font-weight: 600;
+    color: var(--plum);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-mid);
+    text-decoration: none; position: relative; padding-bottom: 2px;
+    transition: color 0.25s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--plum); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--plum); color: var(--gold) !important;
+    padding: 8px 22px !important; border-radius: 2px;
+    letter-spacing: 0.12em !important;
+    transition: background 0.3s !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--berry) !important; color: var(--gold-light) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #2A1A24 0%, #4A2C40 45%, #5C3B52 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding: 100px 5vw 60px;
+  }
+
+  .hero-ornament {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .hero-ornament::before {
+    content: '';
+    position: absolute; top: -20%; right: -10%;
+    width: 70vw; height: 70vw; max-width: 800px; max-height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 65%);
+  }
+  .hero-ornament::after {
+    content: '';
+    position: absolute; bottom: -15%; left: -8%;
+    width: 50vw; height: 50vw; max-width: 600px; max-height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,175,55,0.06) 0%, transparent 65%);
+  }
+
+  /* Decorative motif lines */
+  .hero-lines {
+    position: absolute; top: 50%; right: 8%; transform: translateY(-50%);
+    display: flex; gap: 8px; opacity: 0.3;
+  }
+  .hero-lines span {
+    display: block; width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  }
+  .hero-lines span:nth-child(1) { height: 240px; }
+  .hero-lines span:nth-child(2) { height: 320px; margin-top: 40px; }
+  .hero-lines span:nth-child(3) { height: 180px; margin-top: 80px; }
+
+  .hero-content {
+    text-align: center; max-width: 780px; position: relative; z-index: 2;
+    animation: heroFade 1.2s ease both;
+  }
+  @keyframes heroFade {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.5rem;
+    animation: heroFade 1.2s 0.15s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-weight: 300; line-height: 1.12;
+    color: var(--ivory);
+    margin-bottom: 1.6rem;
+    animation: heroFade 1.2s 0.3s ease both;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+
+  .hero-subtitle {
+    font-size: 1rem; font-weight: 300; line-height: 1.8;
+    color: rgba(250,247,242,0.65);
+    max-width: 520px; margin: 0 auto 2.8rem;
+    letter-spacing: 0.02em;
+    animation: heroFade 1.2s 0.45s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap;
+    animation: heroFade 1.2s 0.6s ease both;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold); color: var(--plum);
+    padding: 14px 36px; font-size: 0.82rem;
+    font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 20px rgba(212,175,55,0.35);
+  }
+  .btn-primary:hover {
+    background: var(--gold-light); transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(212,175,55,0.45);
+  }
+
+  .btn-ghost {
+    display: inline-block;
+    border: 1px solid rgba(250,247,242,0.4); color: var(--ivory);
+    padding: 14px 36px; font-size: 0.82rem;
+    font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .btn-ghost:hover {
+    border-color: var(--gold); background: rgba(212,175,55,0.08);
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(250,247,242,0.4); font-size: 0.7rem; letter-spacing: 0.18em;
+    text-transform: uppercase; animation: heroFade 1.2s 1s ease both;
+  }
+  .hero-scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, rgba(212,175,55,0.6), transparent);
+    animation: scrollLine 2s 1.5s infinite ease-in-out;
+  }
+  @keyframes scrollLine {
+    0%,100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.6); opacity: 0.4; }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--plum); padding: 14px 0; overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 0; white-space: nowrap;
+    animation: marquee 28s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    display: inline-flex; align-items: center; gap: 1rem;
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: rgba(212,175,55,0.8);
+    padding: 0 2.5rem;
+  }
+  .marquee-dot { color: var(--gold); font-size: 1.2rem; }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 100px 5vw; }
+
+  .section-label {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 400; line-height: 1.2;
+    color: var(--plum);
+    margin-bottom: 1.4rem;
+  }
+  .section-title em { font-style: italic; }
+  .section-body {
+    font-size: 1rem; font-weight: 300; line-height: 1.9;
+    color: var(--text-mid); max-width: 600px;
+  }
+
+  .gold-rule {
+    width: 60px; height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin-bottom: 1.4rem;
+  }
+
+  /* ── ABOUT / NAME STORY ── */
+  .about-section {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6vw;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-frame {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(160deg, var(--ivory-dark) 0%, var(--ivory-deeper) 100%);
+    border-radius: 4px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .about-frame-inner {
+    width: 85%; height: 85%;
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 2px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 1.2rem;
+  }
+  .about-frame-monogram {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem; font-weight: 300; line-height: 1;
+    color: var(--plum); opacity: 0.12;
+    letter-spacing: -0.02em;
+    user-select: none;
+  }
+  .about-tag {
+    position: absolute; bottom: -1rem; right: -1rem;
+    background: var(--plum); color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem; font-style: italic;
+    padding: 10px 20px; border-radius: 2px;
+    box-shadow: 0 4px 20px rgba(74,44,64,0.25);
+  }
+
+  .name-blocks {
+    display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+  }
+  .name-block {
+    flex: 1; min-width: 120px;
+    background: linear-gradient(135deg, var(--ivory) 0%, var(--ivory-dark) 100%);
+    border: 1px solid var(--ivory-deeper);
+    border-top: 2px solid var(--gold);
+    padding: 1.4rem 1.2rem; border-radius: 2px;
+    text-align: center;
+  }
+  .name-block-letter {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600;
+    color: var(--gold); line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .name-block-name {
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--plum); margin-bottom: 0.25rem;
+  }
+  .name-block-sub {
+    font-size: 0.72rem; font-weight: 300;
+    color: var(--text-light); letter-spacing: 0.05em;
+  }
+
+  /* ── COLLECTIONS ── */
+  .collections-section {
+    background: var(--ivory);
+  }
+  .collections-header {
+    display: flex; align-items: flex-end;
+    justify-content: space-between; margin-bottom: 3.5rem;
+    gap: 2rem; flex-wrap: wrap;
+  }
+  .collections-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .collection-card {
+    position: relative; overflow: hidden;
+    border-radius: 4px; cursor: pointer;
+    group: true;
+  }
+  .collection-card:first-child {
+    grid-row: span 1;
+  }
+  .collection-bg {
+    width: 100%; aspect-ratio: 3/4;
+    display: flex; align-items: flex-end;
+    position: relative; overflow: hidden;
+    transition: transform 0.5s ease;
+  }
+  .collection-card:hover .collection-bg {
+    transform: scale(1.03);
+  }
+  .collection-card:nth-child(1) .collection-bg {
+    background: linear-gradient(160deg, #3D2535 0%, #6B4060 60%, #8A5575 100%);
+  }
+  .collection-card:nth-child(2) .collection-bg {
+    background: linear-gradient(160deg, #2C1B28 0%, #5C3B52 60%, #7A5070 100%);
+    aspect-ratio: 3/4;
+  }
+  .collection-card:nth-child(3) .collection-bg {
+    background: linear-gradient(160deg, #1E1520 0%, #4A2C40 60%, #6B4560 100%);
+    aspect-ratio: 3/4;
+  }
+
+  /* Decorative overlay patterns */
+  .collection-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(212,175,55,0.04) 20px,
+      rgba(212,175,55,0.04) 21px
+    );
+  }
+
+  /* Illustrative fashion silhouette */
+  .collection-silhouette {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    opacity: 0.12; font-size: clamp(5rem, 12vw, 10rem);
+    line-height: 1; user-select: none;
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .collection-card:hover .collection-silhouette {
+    opacity: 0.18; transform: translate(-50%, -52%);
+  }
+
+  .collection-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(30,10,25,0.85) 0%, rgba(30,10,25,0.1) 60%, transparent 100%);
+  }
+  .collection-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 2rem 1.8rem 2rem;
+    z-index: 2;
+  }
+  .collection-tag {
+    font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 0.5rem;
+  }
+  .collection-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 400; color: var(--ivory);
+    line-height: 1.2; margin-bottom: 0.8rem;
+  }
+  .collection-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+    text-decoration: none;
+    transition: gap 0.3s;
+  }
+  .collection-cta:hover { gap: 14px; }
+  .collection-cta-arrow { font-size: 1rem; transition: transform 0.3s; }
+  .collection-card:hover .collection-cta-arrow { transform: translateX(4px); }
+
+  /* ── TRUST ── */
+  .trust-section {
+    background: var(--plum);
+  }
+  .trust-section .section-title { color: var(--ivory); }
+  .trust-section .gold-rule { background: linear-gradient(to right, var(--gold), transparent); }
+  .trust-section .section-label { color: var(--gold); }
+
+  .trust-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2rem; margin-top: 3.5rem;
+  }
+  .trust-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(212,175,55,0.2);
+    border-top: 2px solid var(--gold);
+    padding: 2.2rem 1.8rem; border-radius: 4px;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .trust-card:hover {
+    background: rgba(212,175,55,0.08);
+    transform: translateY(-4px);
+  }
+  .trust-icon {
+    width: 48px; height: 48px;
+    background: rgba(212,175,55,0.12);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.4rem;
+    font-size: 1.4rem;
+  }
+  .trust-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 500;
+    color: var(--ivory); margin-bottom: 0.7rem;
+  }
+  .trust-card-body {
+    font-size: 0.88rem; font-weight: 300; line-height: 1.75;
+    color: rgba(250,247,242,0.6);
+  }
+
+  /* ── TESTIMONIAL ── */
+  .testimonial-section {
+    background: var(--ivory-dark);
+    text-align: center;
+  }
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 2.3rem);
+    font-weight: 300; font-style: italic;
+    line-height: 1.5; color: var(--plum);
+    max-width: 820px; margin: 0 auto 2rem;
+    position: relative;
+  }
+  .testimonial-quote::before {
+    content: '"';
+    font-size: 6rem; line-height: 0;
+    position: absolute; top: 1rem; left: -2rem;
+    color: var(--gold); opacity: 0.3;
+    font-style: normal;
+  }
+  .testimonial-author {
+    font-size: 0.8rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--text-light);
+  }
+  .testimonial-stars {
+    color: var(--gold); font-size: 1rem;
+    margin-bottom: 1.5rem; letter-spacing: 0.3em;
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter-section {
+    background: linear-gradient(135deg, #2A1A24 0%, #4A2C40 100%);
+    text-align: center; padding: 80px 5vw;
+  }
+  .newsletter-section .section-title { color: var(--ivory); }
+  .newsletter-section .section-label { color: var(--gold); }
+
+  .newsletter-form {
+    display: flex; gap: 0; max-width: 480px;
+    margin: 2.5rem auto 0; border-radius: 2px; overflow: hidden;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  }
+  .newsletter-input {
+    flex: 1; padding: 16px 20px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(212,175,55,0.3); border-right: none;
+    color: var(--ivory); font-family: 'Jost', sans-serif;
+    font-size: 0.9rem; outline: none;
+    transition: border-color 0.3s;
+  }
+  .newsletter-input::placeholder { color: rgba(250,247,242,0.4); }
+  .newsletter-input:focus { border-color: var(--gold); }
+  .newsletter-btn {
+    background: var(--gold); color: var(--plum);
+    border: none; padding: 16px 24px;
+    font-family: 'Jost', sans-serif; font-size: 0.78rem;
+    font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; cursor: pointer;
+    transition: background 0.3s;
+  }
+  .newsletter-btn:hover { background: var(--gold-light); }
+  .newsletter-note {
+    font-size: 0.75rem; color: rgba(250,247,242,0.4);
+    margin-top: 1rem; letter-spacing: 0.05em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1A0D16; padding: 70px 5vw 30px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 3vw; margin-bottom: 4rem;
+  }
+  .footer-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 600;
+    color: var(--ivory); letter-spacing: 0.04em;
+    margin-bottom: 1rem;
+  }
+  .footer-brand-name span { color: var(--gold); }
+  .footer-tagline {
+    font-size: 0.85rem; font-weight: 300; line-height: 1.8;
+    color: rgba(250,247,242,0.45); margin-bottom: 1.8rem;
+    max-width: 260px;
+  }
+  .footer-social {
+    display: flex; gap: 12px;
+  }
+  .footer-social a {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(212,175,55,0.25); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(250,247,242,0.5); font-size: 0.9rem;
+    text-decoration: none; transition: border-color 0.3s, color 0.3s, background 0.3s;
+  }
+  .footer-social a:hover {
+    border-color: var(--gold); color: var(--gold);
+    background: rgba(212,175,55,0.08);
+  }
+  .footer-col-title {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; }
+  .footer-links a {
+    font-size: 0.88rem; font-weight: 300; color: rgba(250,247,242,0.5);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--ivory); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(212,175,55,0.15);
+    padding-top: 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-copy {
+    font-size: 0.78rem; font-weight: 300;
+    color: rgba(250,247,242,0.3); letter-spacing: 0.04em;
+  }
+  .footer-copy strong { color: rgba(212,175,55,0.7); font-weight: 500; }
+  .footer-badge {
+    font-size: 0.72rem; letter-spacing: 0.1em;
+    color: rgba(212,175,55,0.5);
+    border: 1px solid rgba(212,175,55,0.2);
+    padding: 4px 12px; border-radius: 20px;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .about-section { grid-template-columns: 1fr; }
+    .about-visual { max-width: 360px; margin: 0 auto; }
+    .collections-grid { grid-template-columns: 1fr 1fr; }
+    .collections-grid .collection-card:first-child { grid-column: span 2; }
+    .trust-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .collections-grid { grid-template-columns: 1fr; }
+    .collections-grid .collection-card:first-child { grid-column: span 1; }
+    .trust-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-lines { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Regen<span>sha</span></a>
+  <ul class="nav-links">
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#trust">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#collections" class="nav-cta">Shop Now</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <div class="hero-ornament"></div>
+  <div class="hero-lines">
+    <span></span><span></span><span></span>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Est. 2026 · Premium Women's &amp; Kids' Fashion</p>
+    <h1 class="hero-title">
+      Curated Elegance,<br><em>Inspired by Family</em>
+    </h1>
+    <p class="hero-subtitle">
+      Where every thread carries the warmth of a mother's love and the grace of timeless tradition — crafted for you, dedicated to family.
+    </p>
+    <div class="hero-actions">
+      <a href="#collections" class="btn-primary">Shop New Arrivals</a>
+      <a href="#about" class="btn-ghost">Our Story</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Elegant Sarees <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Daily Wear Kurtis <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Kids' Festival Wear <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Designer Outfits <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Premium Fabrics <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Doorstep Delivery <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Secure Payments <span class="marquee-dot">✦</span></span>
+    <!-- Duplicate for seamless loop -->
+    <span class="marquee-item">Elegant Sarees <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Daily Wear Kurtis <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Kids' Festival Wear <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Designer Outfits <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Premium Fabrics <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Doorstep Delivery <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Secure Payments <span class="marquee-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section class="about-section" id="about">
+  <div class="about-visual reveal">
+    <div class="about-frame">
+      <div class="about-frame-inner">
+        <div class="about-frame-monogram">R</div>
+      </div>
+    </div>
+    <div class="about-tag">Est. with Love, 2026</div>
+  </div>
+
+  <div>
+    <div class="reveal">
+      <p class="section-label">The Name Behind the Brand</p>
+      <div class="gold-rule"></div>
+      <h2 class="section-title">A Name Born from <em>Three Heartbeats</em></h2>
+      <p class="section-body">
+        Regensha is not just a brand — it is a love letter. Our founder wove together the names of her three beloved children to create a legacy that would stand for quality, elegance, and family forever.
+      </p>
+    </div>
+
+    <div class="name-blocks reveal reveal-delay-1">
+      <div class="name-block">
+        <div class="name-block-letter">RA</div>
+        <div class="name-block-name">Raisy</div>
+        <div class="name-block-sub">First-born joy</div>
+      </div>
+      <div class="name-block">
+        <div class="name-block-letter">GEN</div>
+        <div class="name-block-name">Geneshiya</div>
+        <div class="name-block-sub">Heart of grace</div>
+      </div>
+      <div class="name-block">
+        <div class="name-block-letter">SHA</div>
+        <div class="name-block-name">Shashtik</div>
+        <div class="name-block-sub">Strength & legacy</div>
+      </div>
+    </div>
+
+    <p class="section-body reveal reveal-delay-2" style="margin-top:1.8rem;">
+      Each collection we curate carries their spirit — Raisy's radiance in our sarees, Geneshiya's grace in our kurtis, and Shashtik's strength in our enduring quality. When you wear Regensha, you wear a family's promise.
+    </p>
+  </div>
+</section>
+
+<!-- ── COLLECTIONS ── -->
+<section class="collections-section" id="collections">
+  <div class="collections-header">
+    <div class="reveal">
+      <p class="section-label">Curated Collections</p>
+      <div class="gold-rule"></div>
+      <h2 class="section-title">Dressed for Every <em>Occasion</em></h2>
+    </div>
+    <a href="#" class="btn-primary reveal" style="white-space:nowrap; align-self:center; margin-bottom:0.5rem;">View All</a>
+  </div>
+
+  <div class="collections-grid">
+    <!-- Card 1: Sarees -->
+    <div class="collection-card reveal">
+      <div class="collection-bg">
+        <div class="collection-silhouette">🥻</div>
+        <div class="collection-overlay"></div>
+        <div class="collection-info">
+          <p class="collection-tag">Signature Collection</p>
+          <h3 class="collection-name">Elegant<br>Sarees</h3>
+          <a href="#" class="collection-cta">
+            Explore <span class="collection-cta-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Kurtis -->
+    <div class="collection-card reveal reveal-delay-1">
+      <div class="collection-bg">
+        <div class="collection-silhouette">👗</div>
+        <div class="collection-overlay"></div>
+        <div class="collection-info">
+          <p class="collection-tag">Daily Wear</p>
+          <h3 class="collection-name">Kurtis &amp;<br>Sets</h3>
+          <a href="#" class="collection-cta">
+            Explore <span class="collection-cta-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Kids -->
+    <div class="collection-card reveal reveal-delay-2">
+      <div class="collection-bg">
+        <div class="collection-silhouette">🌸</div>
+        <div class="collection-overlay"></div>
+        <div class="collection-info">
+          <p class="collection-tag">Little Ones</p>
+          <h3 class="collection-name">Cute &amp; Festive<br>Kids' Wear</h3>
+          <a href="#" class="collection-cta">
+            Explore <span class="collection-cta-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRUST ── -->
+<section class="trust-section" id="trust">
+  <div style="text-align:center; max-width:580px; margin:0 auto;">
+    <p class="section-label reveal">Why Families Choose Us</p>
+    <div class="gold-rule reveal" style="margin:0 auto 1.4rem;"></div>
+    <h2 class="section-title reveal">Our Promise to <em>Every Customer</em></h2>
+  </div>
+
+  <div class="trust-grid">
+    <div class="trust-card reveal">
+      <div class="trust-icon">🔒</div>
+      <h3 class="trust-card-title">Secure Payments</h3>
+      <p class="trust-card-body">Bank-level encryption protects every transaction. Shop with complete confidence across all payment methods including UPI, cards, and wallets.</p>
+    </div>
+    <div class="trust-card reveal reveal-delay-1">
+      <div class="trust-icon">📦</div>
+      <h3 class="trust-card-title">Easy Order Tracking</h3>
+      <p class="trust-card-body">Real-time updates from dispatch to doorstep. Know exactly where your order is at every step of its journey.</p>
+    </div>
+    <div class="trust-card reveal reveal-delay-2">
+      <div class="trust-icon">🏠</div>
+      <h3 class="trust-card-title">Doorstep Delivery</h3>
+      <p class="trust-card-body">PAN India delivery with careful packaging. Your ethnic wear arrives pristine, wrapped with the care it deserves.</p>
+    </div>
+    <div class="trust-card reveal reveal-delay-3">
+      <div class="trust-icon">✨</div>
+      <h3 class="trust-card-title">Premium Fabric Quality</h3>
+      <p class="trust-card-body">Every piece is handpicked for fabric quality, drape, and durability. We never compromise on the materials that touch your skin.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIAL ── -->
+<section class="testimonial-section">
+  <div class="reveal">
+    <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+    <p class="testimonial-quote">
+      The saree I ordered from Regensha was so beautifully crafted — it felt like the fabric itself had a story. You can feel the love and care in every detail of their collection.
+    </p>
+    <p class="testimonial-author">— Priya M., Chennai · Verified Customer</p>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ── -->
+<section class="newsletter-section" id="contact">
+  <p class="section-label reveal">Stay Connected</p>
+  <h2 class="section-title reveal" style="color:var(--ivory);">New Arrivals, <em>First to Know</em></h2>
+  <p class="section-body reveal" style="color:rgba(250,247,242,0.6); margin:0 auto; text-align:center;">
+    Join our family of fashion lovers. Get early access to collections, exclusive offers, and festive lookbooks.
+  </p>
+  <div class="newsletter-form reveal">
+    <input type="email" class="newsletter-input" placeholder="Your email address">
+    <button class="newsletter-btn">Subscribe</button>
+  </div>
+  <p class="newsletter-note reveal">No spam, unsubscribe anytime. We respect your privacy.</p>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Regen<span>sha</span></div>
+      <p class="footer-tagline">Curated elegance inspired by family values — because every woman deserves to feel beautiful, and every moment deserves to be remembered.</p>
+      <div class="footer-social">
+        <a href="#" title="Instagram">📸</a>
+        <a href="#" title="Facebook">📘</a>
+        <a href="#" title="WhatsApp">💬</a>
+        <a href="#" title="YouTube">▶️</a>
+      </div>
+    </div>
+
+    <div>
+      <p class="footer-col-title">Collections</p>
+      <ul class="footer-links">
+        <li><a href="#">Elegant Sarees</a></li>
+        <li><a href="#">Daily Wear Kurtis</a></li>
+        <li><a href="#">Designer Outfits</a></li>
+        <li><a href="#">Kids' Festive Wear</a></li>
+        <li><a href="#">New Arrivals</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="footer-col-title">Customer Support</p>
+      <ul class="footer-links">
+        <li><a href="#">Track My Order</a></li>
+        <li><a href="#">Returns &amp; Exchange</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Care Instructions</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="footer-col-title">Company</p>
+      <ul class="footer-links">
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms &amp; Conditions</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">
+      <strong>Official Brand Kit © 2026 Regensha Boutique.</strong> Curated Elegance for Your Family.
+    </p>
+    <span class="footer-badge">✦ Premium · Trusted · Family</span>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Newsletter
+  document.querySelector('.newsletter-btn').addEventListener('click', function() {
+    const input = document.querySelector('.newsletter-input');
+    if (input.value && input.value.includes('@')) {
+      this.textContent = '✓ Subscribed!';
+      this.style.background = '#5C3B52';
+      this.style.color = '#FAF7F2';
+      input.value = '';
+      setTimeout(() => {
+        this.textContent = 'Subscribe';
+        this.style.background = '';
+        this.style.color = '';
+      }, 3000);
+    } else {
+      input.style.borderColor = 'rgba(212,175,55,0.8)';
+      input.focus();
+      setTimeout(() => { input.style.borderColor = ''; }, 2000);
+    }
+  });
+</script>
+</body>
+</html>
